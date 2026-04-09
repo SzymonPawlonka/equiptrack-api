@@ -8,8 +8,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Entity //This class represents table from DB and every object represents one row
-@Table(name = "assets") //Tells framework which name from table to use
+@Entity
+@Table(name = "assets")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -30,12 +30,10 @@ public class Asset {
     private String serialNumber;
 
     @NotNull
-    //Using STRING instead of ORDINAL so if order of statuses inside Enum is changed won't affect DB, it also increases readability of database so instead of number there is Varchar.
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private AssetStatus status = AssetStatus.AVAILABLE;
 
-    //No need for NotNull it would cause an error because PrePersist is done after before Hibernate invokes it.
     @Column(name="created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
